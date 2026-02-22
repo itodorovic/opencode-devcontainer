@@ -1,0 +1,32 @@
+{
+  "name": "OpenCode",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "TZ": "${localEnv:TZ:UTC}",
+      "OPENCODE_VERSION": "latest"
+    }
+  },
+  "mounts": [
+    "source=opencode-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
+    "source=opencode-config-${devcontainerId},target=/home/node/.config/opencode,type=volume"
+  ],
+  "containerEnv": {
+    "NODE_OPTIONS": "--max-old-space-size=4096"
+  },
+  "remoteUser": "node",
+  "overrideCommand": true,
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "mads-hartmann.bash-ide-vscode",
+        "timonwong.shellcheck",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
